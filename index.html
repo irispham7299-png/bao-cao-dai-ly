@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Báo Cáo Tổng Hợp Đại Lý & Bàn Tặng (T08 – T11/2026)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --tier-a: #059669;
+    --tier-a-bg: #ecfdf5;
+    --tier-b: #2563eb;
+    --tier-b-bg: #eff6ff;
+    --tier-c: #d97706;
+    --tier-c-bg: #fffbeb;
+    --tier-proj: #7c3aed;
+    --tier-proj-bg: #f5f3ff;
+    --tier-int: #475569;
+    --tier-int-bg: #f1f5f9;
+    --danger: #dc2626;
+    --radius: 14px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Header */
+  .topbar {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+    color: #fff;
+    padding: 22px 28px 18px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.16);
+  }
+  .topbar-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .title-block p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .chip-meta {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #e2e8f0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .btn-primary {
+    background: #ffffff;
+    color: #1e3a8a;
+    border-color: transparent;
+  }
+  .btn-primary:hover { background: #eff6ff; }
+  .btn-accent {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn-accent:hover { background: #1e40af; }
+
+  /* Tabs */
+  .nav-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .nav-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 28px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 13px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+  .tab-count {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    background: #f1f5f9;
+    color: var(--muted);
+  }
+  .tab-btn.active .tab-count {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  /* Layout */
+  .container {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 22px 28px 48px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--kpi-color, var(--primary));
+  }
+  .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .kpi-value { font-size: 26px; font-weight: 800; color: var(--text); margin: 6px 0 4px; letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+  .kpi-sub strong { color: var(--text); }
+
+  /* Cards & Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .grid-2-eq {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .grid-2 .card, .grid-2-eq .card, .grid-3 .card { margin-bottom: 0; }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .card-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); }
+  .card-subtitle { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+  /* Segmented Control */
+  .seg {
+    display: inline-flex;
+    background: #f1f5f9;
+    padding: 3px;
+    border-radius: 9px;
+    gap: 2px;
+  }
+  .seg button {
+    border: none;
+    background: transparent;
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .seg button.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-A { background: var(--tier-a-bg); color: var(--tier-a); border: 1px solid #a7f3d0; }
+  .badge-B { background: var(--tier-b-bg); color: var(--tier-b); border: 1px solid #bfdbfe; }
+  .badge-C { background: var(--tier-c-bg); color: var(--tier-c); border: 1px solid #fde68a; }
+  .badge-PROJ { background: var(--tier-proj-bg); color: var(--tier-proj); border: 1px solid #ddd6fe; }
+  .badge-INT { background: var(--tier-int-bg); color: var(--tier-int); border: 1px solid #cbd5e1; }
+  .badge-ok { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+  .badge-pending { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+
+  /* Filters */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 13px;
+    outline: none;
+    background: var(--surface-2);
+  }
+  .search-input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+  select.filter-select {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 13px;
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill:hover { border-color: #94a3b8; color: var(--text); }
+  .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .chk-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+    background: var(--surface-2);
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead th {
+    background: #f8fafc;
+    color: #334155;
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    user-select: none;
+  }
+  thead th.num, tbody td.num, tfoot td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  thead th.center, tbody td.center, tfoot td.center { text-align: center; }
+  thead th.sortable { cursor: pointer; }
+  thead th.sortable:hover { background: #eff6ff; color: var(--primary); }
+  thead th.sort-active { color: var(--primary); background: #eff6ff; }
+  tbody td {
+    padding: 8.5px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+  }
+  tbody tr:hover { background: #f8fafc; }
+  tbody tr.zero-row { color: #94a3b8; }
+  tfoot td {
+    background: #eff6ff;
+    font-weight: 800;
+    padding: 10px 10px;
+    border-top: 2px solid #bfdbfe;
+    color: #0f172a;
+  }
+  .qual-cell {
+    background: #ecfdf5;
+    color: #047857;
+    font-weight: 700;
+    border-radius: 5px;
+  }
+  .note-text { font-size: 12px; color: var(--muted); max-width: 280px; }
+
+  /* Rule Banner */
+  .banner {
+    background: linear-gradient(90deg, #ecfdf5 0%, #eff6ff 100%);
+    border: 1px solid #a7f3d0;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .banner-item { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .banner-icon {
+    width: 34px; height: 34px; border-radius: 9px;
+    display: grid; place-items: center; font-size: 17px;
+    background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .alert-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 12.5px;
+    margin-top: 14px;
+  }
+
+  /* Horizontal bar list */
+  .hbar-row {
+    display: grid;
+    grid-template-columns: 28px 1fr 78px;
+    gap: 10px;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dashed #f1f5f9;
+  }
+  .hbar-row:last-child { border-bottom: none; }
+  .hbar-rank { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; }
+  .hbar-name { font-size: 12.5px; font-weight: 600; color: var(--text); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .hbar-track { height: 8px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+  .hbar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+  .hbar-val { text-align: right; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* Tooltip */
+  .tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: rgba(15, 23, 42, 0.95);
+    color: #fff;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    z-index: 999;
+    display: none;
+    min-width: 170px;
+  }
+  .tooltip h4 { margin: 0 0 5px; font-size: 12.5px; color: #93c5fd; }
+  .tooltip-row { display: flex; justify-content: space-between; gap: 14px; margin: 2px 0; }
+  .tooltip-row-tot { display: flex; justify-content: space-between; gap: 14px; border-top: 1px solid #334155; margin-top: 5px; padding-top: 5px; }
+
+  /* Rep Cards */
+  .rep-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .rep-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .rep-name { font-size: 16px; font-weight: 800; color: var(--text); }
+  .rep-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .rep-m { background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+  .rep-m span { display: block; font-size: 11px; color: var(--muted); }
+  .rep-m strong { font-size: 16px; color: var(--text); }
+
+  /* Footer */
+  .footer {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 28px 32px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    .grid-2, .grid-2-eq, .grid-3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .topbar, .container, .nav-inner { padding-left: 14px; padding-right: 14px; }
+  }
+  @media print {
+    .nav-wrap, .header-actions, .toolbar, .seg { display: none !important; }
+    .tab-panel { display: block !important; page-break-after: always; }
+    body { background: #fff; }
+    .card, .kpi-card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="title-block">
+      <h1>📊 Báo Cáo Tổng Hợp Đại Lý &amp; Chương Trình Bàn Tặng</h1>
+      <p>Kỳ báo cáo: Tháng 08 – Tháng 11/2026 (kèm lịch sử T03 – T07/2026 Nhóm A &amp; B) • Đối chiếu Danh sách khách hàng Miền Nam</p>
+    </div>
+    <div class="header-actions">
+      <span class="chip-meta">✓ Đã hiệu chỉnh +542 ghế từ file gốc</span>
+      <span class="chip-meta" id="metaDate">Cập nhật: 10/12/2026</span>
+      <button class="btn btn-primary" onclick="window.print()">🖨️ In / Lưu PDF</button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-wrap">
+  <div class="nav-inner">
+    <button class="tab-btn active" data-tab="overview">📊 Tổng quan</button>
+    <button class="tab-btn" data-tab="dealers">📋 Chi tiết Đại lý <span class="tab-count" id="cntDealers">125</span></button>
+    <button class="tab-btn" data-tab="gifts">🎁 Bàn tặng (T8–T11) <span class="tab-count" id="cntGifts">21 ĐL / 29 bàn</span></button>
+    <button class="tab-btn" data-tab="reps">👤 Theo Nhân viên</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ==================== TAB 1: OVERVIEW ==================== -->
+  <section id="tab-overview" class="tab-panel active">
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Diễn biến sản lượng ghế theo tháng</h2>
+            <p class="card-subtitle" id="barSubtitle">Phân tách theo phân hạng đại lý &amp; nhóm dự án (T08 – T11/2026)</p>
+          </div>
+          <div class="seg" id="chartModeSeg">
+            <button class="active" data-mode="t8_11">T08 – T11 (Tất cả)</button>
+            <button data-mode="t3_11">T03 – T11 (Nhóm A+B)</button>
+          </div>
+        </div>
+        <div id="monthlyChartWrap"></div>
+        <div class="legend" id="monthlyLegend"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Cơ cấu sản lượng theo phân hạng</h2>
+            <p class="card-subtitle">Tỷ trọng ghế bán ra kỳ Tháng 08 – 11/2026</p>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 180px 1fr; gap: 14px; align-items:center;" id="donutWrap"></div>
+        <div class="table-wrap" style="margin-top:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Phân hạng</th>
+                <th class="num">ĐL (Có đơn)</th>
+                <th class="num">Ghế T8–11</th>
+                <th class="num">Tỷ trọng</th>
+                <th class="num">Bàn/Tủ</th>
+                <th class="num">Số SO</th>
+              </tr>
+            </thead>
+            <tbody id="tierSummaryBody"></tbody>
+            <tfoot id="tierSummaryFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2-eq">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Top 10 Đại lý dẫn đầu sản lượng ghế (T08–T11)</h2>
+            <p class="card-subtitle">Lũy kế 4 tháng gần nhất</p>
+          </div>
+          <div class="seg" id="topModeSeg">
+            <button class="active" data-top="dealersOnly">Chỉ Đại lý (A/B/C)</button>
+            <button data-top="all">Gồm Dự án</button>
+          </div>
+        </div>
+        <div id="topDealersWrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Đối chiếu số liệu thực tế vs Sheet BÁO CÁO TỔNG gốc</h2>
+            <p class="card-subtitle">Các sai lệch công thức SUM và ô số lưu dạng text đã được hiệu chỉnh</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kỳ báo cáo</th>
+                <th class="num">File gốc</th>
+                <th class="num">Thực tế</th>
+                <th class="num">Chênh lệch</th>
+                <th>Nguyên nhân phát hiện</th>
+              </tr>
+            </thead>
+            <tbody id="reconBody"></tbody>
+            <tfoot id="reconFoot"></tfoot>
+          </table>
+        </div>
+        <div class="alert-box">
+          <strong>Quy tắc đối chiếu đã áp dụng:</strong> Giữ nguyên phân hạng theo sheet <code>NHÓM A + B</code> (<em>Hòa Phát Sài Gòn → Hạng A</em>; <em>Nội Thất Ngọc An → Hạng B</em>); gộp các đại lý đổi tên/viết tắt cùng địa chỉ &amp; SĐT (<em>Thúy Lan, Trọng Tín, Phạm Thị Thu Trúc/Phan Ngọc Lâm, Thuận Phát, Đại Lộc/Hà Thị Huệ, Không Gian Xinh</em>); gộp 2 dòng trùng <em>Điện Máy Nội Thất Phú</em>; tách riêng nhóm <em>Dự án/Doanh nghiệp</em> &amp; <em>Nội bộ</em> khỏi Nhóm C.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: ALL DEALERS ==================== -->
+  <section id="tab-dealers" class="tab-panel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Bảng chi tiết sản lượng theo từng Đại lý</h2>
+          <p class="card-subtitle">Ô tô màu xanh lá là tháng đạt mốc tặng bàn (Hạng A ≥ 30 ghế · Hạng B ≥ 15 ghế). Click tiêu đề cột để sắp xếp.</p>
+        </div>
+        <button class="btn btn-accent" id="btnExportCsv">⬇️ Xuất CSV theo bộ lọc</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="pill-group" id="tierPills">
+          <button class="pill active" data-tier="ALL">Tất cả (125)</button>
+          <button class="pill" data-tier="A">Nhóm A (28)</button>
+          <button class="pill" data-tier="B">Nhóm B (69)</button>
+          <button class="pill" data-tier="C">Nhóm C (22)</button>
+          <button class="pill" data-tier="DỰ ÁN / DN">Dự án / DN (5)</button>
+          <button class="pill" data-tier="NỘI BỘ">Nội bộ (1)</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" class="search-input" id="dealerSearch" placeholder="🔍 Tìm tên đại lý (hỗ trợ không dấu, VD: bach khoi, ergon, hoa phat)..." />
+        <select class="filter-select" id="repFilter">
+          <option value="ALL">NV phụ trách: Tất cả</option>
+          <option value="KIỆT">KIỆT</option>
+          <option value="NGHĨA">NGHĨA</option>
+          <option value="ANH HOAN">ANH HOAN</option>
+        </select>
+        <label class="chk-label"><input type="checkbox" id="chkActiveOnly" /> Chỉ hiện có đơn T8–T11</label>
+        <label class="chk-label"><input type="checkbox" id="chkShowHistory" /> Hiện thêm cột T03–T07</label>
+      </div>
+
+      <div class="table-wrap">
+        <table id="dealersTable">
+          <thead id="dealersHead"></thead>
+          <tbody id="dealersBody"></tbody>
+          <tfoot id="dealersFoot"></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: FREE TABLE GIFTS ==================== -->
+  <section id="tab-gifts" class="tab-panel">
+    <div class="banner">
+      <div class="banner-item">
+        <div class="banner-icon">🏆</div>
+        <div>
+          <strong>Đại lý Hạng A (Miền Nam)</strong><br />
+          Doanh số ≥ 20 triệu &amp; Lũy kế tháng đạt <strong>≥ 30 ghế</strong> → <strong>1 bàn Ovani 1200×600</strong>
+        </div>
+      </div>
+      <div class="banner-item">
+        <div class="banner-icon">🎁</div>
+        <div>
+          <strong>Đại lý Hạng B (Miền Nam)</strong><br />
+          Doanh số 10–20 triệu &amp; Lũy kế tháng đạt <strong>≥ 15 ghế</strong> → <strong>1 bàn Woddi 1200×600</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2-eq">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Tổng hợp số lượng bàn tặng (T08 – T11/2026)</h2>
+            <p class="card-subtitle">Đã đối chiếu trừ 1 bàn Ovani của Trung Phạm RPB (SO 265255 tháng 11)</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hạng</th>
+                <th>Loại bàn tặng</th>
+                <th class="num">ĐL đạt</th>
+                <th class="num">T08</th>
+                <th class="num">T09</th>
+                <th class="num">T10</th>
+                <th class="num">T11</th>
+                <th class="num">Tổng</th>
+                <th class="num">Đã giao</th>
+                <th class="num">Còn lại</th>
+              </tr>
+            </thead>
+            <tbody id="giftSumBody"></tbody>
+            <tfoot id="giftSumFoot"></tfoot>
+          </table>
+        </div>
+        <div class="alert-box">
+          <strong>Lưu ý khi duyệt xuất quà:</strong> Các file báo cáo đơn hàng không có cột giá trị tiền, bảng đang đối chiếu theo <strong>mốc số lượng ghế</strong> (30 / 15 ghế). Riêng <strong>Nội Thất Ergon</strong> (374 ghế T11, SO <code>265215</code>) có ngày yêu cầu giao <code>12/12/2026</code> — cần xác nhận hoàn tất giao hàng &amp; thanh toán trước khi xuất quà.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Số bàn tặng đạt mốc theo từng tháng</h2>
+            <p class="card-subtitle">Phân tách Bàn Ovani 1200×600 (Hạng A) và Bàn Woddi 1200×600 (Hạng B)</p>
+          </div>
+        </div>
+        <div id="giftChartWrap"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot" style="background:var(--tier-a)"></span> Bàn Ovani 1200×600 (Hạng A)</span>
+          <span class="legend-item"><span class="dot" style="background:var(--tier-b)"></span> Bàn Woddi 1200×600 (Hạng B)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Danh sách 21 đại lý đạt mốc tặng bàn (T08 – T11/2026)</h2>
+          <p class="card-subtitle">Chi tiết số ghế &amp; số bàn tặng từng tháng</p>
+        </div>
+        <button class="btn btn-accent" id="btnExportGiftsCsv">⬇️ Xuất CSV Bàn tặng</button>
+      </div>
+      <div class="toolbar">
+        <div class="pill-group" id="giftTierPills">
+          <button class="pill active" data-gtier="ALL">Tất cả (21 ĐL)</button>
+          <button class="pill" data-gtier="A">Hạng A – Ovani (8 ĐL)</button>
+          <button class="pill" data-gtier="B">Hạng B – Woddi (13 ĐL)</button>
+        </div>
+        <select class="filter-select" id="giftRepFilter">
+          <option value="ALL">NV phụ trách: Tất cả</option>
+          <option value="KIỆT">KIỆT</option>
+          <option value="NGHĨA">NGHĨA</option>
+          <option value="ANH HOAN">ANH HOAN</option>
+        </select>
+        <select class="filter-select" id="giftStatusFilter">
+          <option value="ALL">Trạng thái: Tất cả</option>
+          <option value="PENDING">Còn phải giao</option>
+          <option value="DONE">Đã giao đủ</option>
+        </select>
+        <input type="text" class="search-input" id="giftSearch" placeholder="🔍 Tìm tên đại lý đạt thưởng..." />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="center">STT</th>
+              <th>Đại lý</th>
+              <th class="center">Hạng</th>
+              <th>NV PT</th>
+              <th>Loại bàn tặng</th>
+              <th class="num">T08 (ghế → bàn)</th>
+              <th class="num">T09 (ghế → bàn)</th>
+              <th class="num">T10 (ghế → bàn)</th>
+              <th class="num">T11 (ghế → bàn)</th>
+              <th class="num">Tổng bàn</th>
+              <th class="center">Trạng thái</th>
+              <th>Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody id="giftsBody"></tbody>
+          <tfoot id="giftsFoot"></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: SALES REPS ==================== -->
+  <section id="tab-reps" class="tab-panel">
+    <div class="grid-3" id="repCardsGrid"></div>
+    <div class="grid-2-eq">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">So sánh sản lượng ghế theo tháng giữa các nhân viên</h2>
+            <p class="card-subtitle">Kỳ Tháng 08 – Tháng 11/2026 (gồm tất cả phân hạng phụ trách)</p>
+          </div>
+        </div>
+        <div id="repChartWrap"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot" style="background:#2563eb"></span> KIỆT</span>
+          <span class="legend-item"><span class="dot" style="background:#059669"></span> NGHĨA</span>
+          <span class="legend-item"><span class="dot" style="background:#d97706"></span> ANH HOAN</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Ma trận sản lượng ghế: Nhân viên × Phân hạng (T08–T11)</h2>
+            <p class="card-subtitle">Phân bổ đóng góp theo từng phân khúc khách hàng</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NV phụ trách</th>
+                <th class="num">Nhóm A</th>
+                <th class="num">Nhóm B</th>
+                <th class="num">Nhóm C</th>
+                <th class="num">Dự án/DN</th>
+                <th class="num">Tổng Ghế</th>
+                <th class="num">Bàn tặng</th>
+              </tr>
+            </thead>
+            <tbody id="repMatrixBody"></tbody>
+            <tfoot id="repMatrixFoot"></tfoot>
+          </table>
+        </div>
+        <div class="alert-box">
+          <strong>Ghi chú:</strong> Đại lý <em>Điện Máy Nội Thất Phú</em> (8 ghế T10) thuộc danh sách phụ trách chung <code>NGHĨA / ANH HOAN</code> (đơn T10 phát sinh ở cả Kiệt 3 ghế &amp; Nghĩa 5 ghế) — trong bảng trên được gộp vào dòng <code>NGHĨA / ANH HOAN</code> riêng hoặc cộng đúng theo nhóm phụ trách danh sách gốc để tổng luôn khớp 3.213 ghế.
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>Nguồn dữ liệu: <strong>TONG_HOP_DAI_LY_T08-T11.2026.xlsx</strong> (tổng hợp từ 4 file báo cáo đơn hàng T08–T11/2026 &amp; Danh sách khách hàng)</span>
+  <span>Báo cáo tương tác chuẩn tĩnh • Sẵn sàng chạy Offline &amp; GitHub Pages</span>
+</footer>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const REPORT_DATA = {"generatedAt":"10/12/2026","sourceFile":"TONG_HOP_DAI_LY_T08-T11.2026.xlsx","reconciliation":[{"diff":277,"actual":719,"reason":"Sheet Kiệt: công thức F4=SUM(F49:F116) bỏ sót dòng 5–48 (+277 ghế)","orig":442,"month":"Tháng 08/2026"},{"diff":235,"actual":649,"reason":"Sheet Kiệt: công thức F4=SUM(F63:F136) bỏ sót dòng 5–62 (+235 ghế)","orig":414,"month":"Tháng 09/2026"},{"diff":28,"actual":1027,"reason":"Sheet Kiệt: 2 ghế lưu dạng text; Sheet Nghĩa: sót dòng 70–74 (+24 ghế) + 2 ghế dạng text","orig":999,"month":"Tháng 10/2026"},{"diff":2,"actual":818,"reason":"Sheet Tỉnh Hoan: công thức F4=SUM(F5:F26) bỏ sót dòng 27 (+2 ghế)","orig":816,"month":"Tháng 11/2026"}],"dealers":[{"name":"CÔNG TY TNHH YCHI","tier":"A","debt":70000000,"rep":"KIỆT","t3":45,"t4":17,"t5":56,"t6":3,"t7":45,"t8":46,"t9":113,"t10":98,"t11":16,"b":0,"s":0,"so":27,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI BẠCH KHỞI","tier":"A","debt":70000000,"rep":"KIỆT","t3":106,"t4":494,"t5":293,"t6":177,"t7":185,"t8":157,"t9":105,"t10":80,"t11":26,"b":2,"s":2,"so":78,"note":""},{"name":"CỬA HÀNG NỘI THẤT THÚY LAN","tier":"A","debt":30000000,"rep":"KIỆT","t3":6,"t4":1,"t5":5,"t6":0,"t7":11,"t8":0,"t9":0,"t10":24,"t11":20,"b":0,"s":0,"so":2,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT SÀI GÒN ECO","tier":"A","debt":30000000,"rep":"KIỆT","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":31,"t10":0,"t11":0,"b":0,"s":0,"so":4,"note":""},{"name":"DOANH NGHIỆP TƯ NHÂN CHÍNH PHÁT","tier":"A","debt":20000000,"rep":"KIỆT","t3":10,"t4":12,"t5":1,"t6":2,"t7":4,"t8":0,"t9":8,"t10":2,"t11":2,"b":0,"s":0,"so":4,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ NỘI THẤT TRUNG PHẠM RPB","tier":"A","debt":20000000,"rep":"KIỆT","t3":1,"t4":6,"t5":5,"t6":3,"t7":27,"t8":30,"t9":0,"t10":0,"t11":6,"b":5,"s":0,"so":9,"note":""},{"name":"CÔNG TY CỔ PHẦN WIN CHAIR VIỆT NAM","tier":"A","debt":70000000,"rep":"NGHĨA","t3":9,"t4":13,"t5":17,"t6":20,"t7":5,"t8":2,"t9":2,"t10":10,"t11":26,"b":0,"s":0,"so":5,"note":""},{"name":"CÔNG TY CỔ PHẦN NỘI THẤT ĐÔNG SÀI GÒN","tier":"A","debt":50000000,"rep":"NGHĨA","t3":11,"t4":2,"t5":0,"t6":47,"t7":4,"t8":6,"t9":6,"t10":28,"t11":4,"b":0,"s":0,"so":13,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ NỘI THẤT LAVACO","tier":"A","debt":50000000,"rep":"NGHĨA","t3":1,"t4":23,"t5":8,"t6":31,"t7":0,"t8":4,"t9":14,"t10":15,"t11":11,"b":41,"s":0,"so":10,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ HOMEOFFICE","tier":"A","debt":30000000,"rep":"NGHĨA","t3":1,"t4":29,"t5":10,"t6":67,"t7":16,"t8":20,"t9":6,"t10":21,"t11":3,"b":4,"s":0,"so":16,"note":""},{"name":"CÔNG TY CỔ PHẦN NỘI THẤT LUXVIE","tier":"A","debt":30000000,"rep":"NGHĨA","t3":2,"t4":44,"t5":4,"t6":9,"t7":7,"t8":19,"t9":7,"t10":22,"t11":20,"b":6,"s":0,"so":26,"note":""},{"name":"CÔNG TY TNHH DỊCH VỤ - THƯƠNG MẠI VIẾT VINH","tier":"A","debt":30000000,"rep":"NGHĨA","t3":0,"t4":55,"t5":21,"t6":4,"t7":31,"t8":31,"t9":54,"t10":25,"t11":2,"b":0,"s":0,"so":6,"note":""},{"name":"CÔNG TY CỔ PHẦN NỘI THẤT HÒA PHÁT SÀI GÒN","tier":"A","debt":30000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":1,"t6":0,"t7":0,"t8":65,"t9":19,"t10":64,"t11":1,"b":0,"s":0,"so":7,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT THANH SƯƠNG","tier":"A","debt":30000000,"rep":"NGHĨA","t3":3,"t4":3,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":4,"t11":0,"b":1,"s":0,"so":2,"note":""},{"name":"CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI DỊCH VỤ LÂM GIA PHÚC","tier":"A","debt":30000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":18,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH MỘT THÀNH VIÊN THƯƠNG MẠI DỊCH VỤ VẬN CHUYỂN PHONG NHÃ","tier":"A","debt":30000000,"rep":"NGHĨA","t3":0,"t4":51,"t5":4,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY CỔ PHẦN MỘC ĐẠI","tier":"A","debt":30000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":13,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ DƯƠNG CHÂU LOAN BD","tier":"A","debt":30000000,"rep":"NGHĨA","t3":0,"t4":32,"t5":1,"t6":5,"t7":0,"t8":1,"t9":0,"t10":4,"t11":8,"b":0,"s":0,"so":4,"note":""},{"name":"CÔNG TY TNHH TÍN HẢI PHƯƠNG","tier":"A","debt":30000000,"rep":"NGHĨA","t3":20,"t4":20,"t5":54,"t6":0,"t7":5,"t8":20,"t9":18,"t10":20,"t11":0,"b":0,"s":0,"so":7,"note":""},{"name":"CÔNG TY TNHH TCN ĐỒNG NAI","tier":"A","debt":30000000,"rep":"NGHĨA","t3":0,"t4":24,"t5":0,"t6":27,"t7":0,"t8":0,"t9":0,"t10":2,"t11":0,"b":0,"s":0,"so":2,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT MỘC LINH NHA TRANG","tier":"A","debt":30000000,"rep":"ANH HOAN","t3":0,"t4":0,"t5":4,"t6":0,"t7":3,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"HỘ KINH DOANH TRỌNG TÍN","tier":"A","debt":20000000,"rep":"ANH HOAN","t3":12,"t4":5,"t5":10,"t6":0,"t7":32,"t8":8,"t9":35,"t10":0,"t11":22,"b":0,"s":0,"so":9,"note":""},{"name":"CÔNG TY TNHH MỘT THÀNH VIÊN NHƯ TUYẾT","tier":"A","debt":50000000,"rep":"ANH HOAN","t3":23,"t4":31,"t5":0,"t6":0,"t7":0,"t8":28,"t9":1,"t10":2,"t11":5,"b":0,"s":0,"so":5,"note":""},{"name":"HỘ KINH DOANH PHẠM THỊ THU TRÚC","tier":"A","debt":20000000,"rep":"ANH HOAN","t3":0,"t4":0,"t5":6,"t6":0,"t7":0,"t8":3,"t9":31,"t10":0,"t11":8,"b":0,"s":0,"so":4,"note":""},{"name":"CÔNG TY TNHH PHƯƠNG LÂM NHA TRANG","tier":"A","debt":20000000,"rep":"ANH HOAN","t3":0,"t4":1,"t5":0,"t6":0,"t7":0,"t8":3,"t9":0,"t10":0,"t11":6,"b":0,"s":0,"so":3,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT ADZ NHA TRANG","tier":"A","debt":30000000,"rep":"ANH HOAN","t3":8,"t4":5,"t5":16,"t6":6,"t7":9,"t8":10,"t9":0,"t10":10,"t11":4,"b":0,"s":0,"so":5,"note":""},{"name":"CÔNG TY TNHH MTV THƯƠNG MẠI - DỊCH VỤ - SẢN XUẤT THUẬN PHÁT","tier":"A","debt":30000000,"rep":"ANH HOAN","t3":6,"t4":21,"t5":4,"t6":12,"t7":0,"t8":10,"t9":14,"t10":0,"t11":7,"b":0,"s":0,"so":7,"note":""},{"name":"HỘ KINH DOANH ÁNH MINH","tier":"A","debt":30000000,"rep":"ANH HOAN","t3":23,"t4":9,"t5":15,"t6":5,"t7":0,"t8":7,"t9":11,"t10":4,"t11":25,"b":0,"s":0,"so":7,"note":""},{"name":"CÔNG TY TNHH MỘT THÀNH VIÊN THƯƠNG MẠI TUẤN MINH CHÂU","tier":"B","debt":15000000,"rep":"KIỆT","t3":2,"t4":0,"t5":0,"t6":0,"t7":7,"t8":0,"t9":0,"t10":1,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH ĐẦU TƯ SẢN XUẤT TM DV PHÚC THỊNH PHÁT","tier":"B","debt":15000000,"rep":"KIỆT","t3":3,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":4,"t11":5,"b":0,"s":0,"so":3,"note":""},{"name":"CÔNG TY TNHH US FURNITURE","tier":"B","debt":15000000,"rep":"KIỆT","t3":35,"t4":0,"t5":5,"t6":35,"t7":1,"t8":31,"t9":48,"t10":12,"t11":5,"b":0,"s":0,"so":14,"note":""},{"name":"CÔNG TY TNHH ĐẠI ĐĂNG CƯỜNG PHÁT","tier":"B","debt":15000000,"rep":"KIỆT","t3":2,"t4":0,"t5":0,"t6":6,"t7":3,"t8":53,"t9":0,"t10":0,"t11":16,"b":0,"s":0,"so":3,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ VĂN PHÒNG TRẦN GIA","tier":"B","debt":15000000,"rep":"KIỆT","t3":5,"t4":0,"t5":0,"t6":0,"t7":2,"t8":21,"t9":7,"t10":0,"t11":0,"b":0,"s":0,"so":3,"note":""},{"name":"CÔNG TY TNHH NADUCO","tier":"B","debt":15000000,"rep":"KIỆT","t3":0,"t4":0,"t5":0,"t6":8,"t7":0,"t8":56,"t9":4,"t10":0,"t11":8,"b":0,"s":0,"so":3,"note":""},{"name":"HỘ KINH DOANH CỬA HÀNG NGỌC ANH","tier":"B","debt":15000000,"rep":"KIỆT","t3":0,"t4":0,"t5":0,"t6":0,"t7":3,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH MTV NỘI THẤT HOÀNG GIA HG","tier":"B","debt":15000000,"rep":"KIỆT","t3":0,"t4":9,"t5":0,"t6":0,"t7":0,"t8":7,"t9":0,"t10":3,"t11":9,"b":0,"s":0,"so":5,"note":""},{"name":"CÔNG TY TNHH TRANG TRÍ NỘI THẤT GIANG QUỐC BẢO","tier":"B","debt":15000000,"rep":"KIỆT","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":13,"t10":3,"t11":0,"b":0,"s":0,"so":5,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ NỘI THẤT NGUYÊN THẢO","tier":"B","debt":15000000,"rep":"KIỆT","t3":19,"t4":0,"t5":61,"t6":0,"t7":14,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH IFURNI.VN","tier":"B","debt":15000000,"rep":"KIỆT","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":12,"b":0,"s":0,"so":1,"note":""},{"name":"CỬA HÀNG QUANG VINH","tier":"B","debt":15000000,"rep":"KIỆT","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH SẢN XUẤT - THƯƠNG MẠI - TRANG TRÍ NỘI THẤT ĐÔNG GIA","tier":"B","debt":15000000,"rep":"KIỆT","t3":14,"t4":0,"t5":1,"t6":1,"t7":2,"t8":0,"t9":21,"t10":4,"t11":1,"b":0,"s":0,"so":4,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ ĐÔNG PHÚ","tier":"B","debt":15000000,"rep":"KIỆT","t3":16,"t4":9,"t5":4,"t6":5,"t7":0,"t8":2,"t9":2,"t10":11,"t11":0,"b":0,"s":0,"so":7,"note":""},{"name":"CÔNG TY TNHH MINH ANH HOUSE","tier":"B","debt":15000000,"rep":"KIỆT","t3":16,"t4":0,"t5":0,"t6":0,"t7":4,"t8":0,"t9":2,"t10":0,"t11":0,"b":0,"s":0,"so":2,"note":""},{"name":"CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI NỘI THẤT ĐỨC HẠNH","tier":"B","debt":15000000,"rep":"KIỆT","t3":3,"t4":0,"t5":0,"t6":2,"t7":0,"t8":3,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CỬA HÀNG ĐẠI LỘC","tier":"B","debt":15000000,"rep":"KIỆT","t3":0,"t4":0,"t5":0,"t6":6,"t7":4,"t8":0,"t9":2,"t10":0,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH MỘT THÀNH VIÊN SẢN XUẤT THƯƠNG MẠI NỘI THẤT HOÀN PHÁT","tier":"B","debt":15000000,"rep":"KIỆT","t3":58,"t4":5,"t5":3,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI NỘI NGOẠI THẤT HỒNG NAM","tier":"B","debt":15000000,"rep":"KIỆT","t3":0,"t4":0,"t5":0,"t6":5,"t7":2,"t8":0,"t9":2,"t10":7,"t11":1,"b":1,"s":3,"so":6,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ V\u0026A","tier":"B","debt":15000000,"rep":"KIỆT","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":3,"t9":0,"t10":0,"t11":37,"b":0,"s":0,"so":2,"note":""},{"name":"CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI DỊCH VỤ NỘI THẤT VINH","tier":"B","debt":15000000,"rep":"KIỆT","t3":2,"t4":0,"t5":3,"t6":8,"t7":7,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY CỔ PHẦN NỘI THẤT BDA","tier":"B","debt":15000000,"rep":"KIỆT","t3":0,"t4":0,"t5":7,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH SẢN XUẤT VÀ THƯƠNG MẠI NGOTICO","tier":"B","debt":15000000,"rep":"KIỆT","t3":1,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH GỖ MỘC LINH AN","tier":"B","debt":15000000,"rep":"KIỆT","t3":7,"t4":1,"t5":0,"t6":0,"t7":2,"t8":0,"t9":0,"t10":0,"t11":1,"b":1,"s":0,"so":2,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT TIẾN THẮNG","tier":"B","debt":15000000,"rep":"KIỆT","t3":10,"t4":0,"t5":0,"t6":0,"t7":4,"t8":15,"t9":0,"t10":0,"t11":1,"b":0,"s":0,"so":3,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT THEONE VŨNG TÀU","tier":"B","debt":15000000,"rep":"KIỆT","t3":4,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH SX-TM-DV NỘI THẤT TÂN THỊNH PHÁT","tier":"B","debt":15000000,"rep":"KIỆT","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH THIẾT KẾ THI CÔNG INTECONS","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":10,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH ĐẦU TƯ XÂY DỰNG THIÊN PHƯỚC","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY CỔ PHẦN LUZO HOME DECOR","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT HÙNG ĐỨC","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":0,"t7":1,"t8":0,"t9":0,"t10":0,"t11":21,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH SX TM NT NGUYỄN MINH","tier":"B","debt":15000000,"rep":"NGHĨA","t3":1,"t4":1,"t5":11,"t6":3,"t7":14,"t8":2,"t9":24,"t10":11,"t11":0,"b":1,"s":0,"so":13,"note":""},{"name":"CÔNG TY TRÁCH NHIỆM HỮU HẠN MỘT THÀNH VIÊN NỘI THẤT Á ÂU","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH PHÂN PHỐI VÀ THƯƠNG MẠI AMA","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":4,"b":0,"s":0,"so":2,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT PHI TUẤN","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":1,"t9":0,"t10":0,"t11":9,"b":0,"s":0,"so":4,"note":""},{"name":"CÔNG TY TNHH MỘT THÀNH VIÊN TRANG TRÍ NỘI THẤT ĐÔNG Á","tier":"B","debt":15000000,"rep":"NGHĨA","t3":1,"t4":0,"t5":30,"t6":1,"t7":1,"t8":0,"t9":1,"t10":1,"t11":1,"b":2,"s":0,"so":7,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT NHÀ SÀNH","tier":"B","debt":15000000,"rep":"NGHĨA","t3":1,"t4":3,"t5":0,"t6":0,"t7":6,"t8":0,"t9":0,"t10":0,"t11":6,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH XUẤT NHẬP KHẨU ANH THUẬN PHÁT","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"HỘ KINH DOANH LÊ THỊ THANH THUYẾT","tier":"B","debt":15000000,"rep":"NGHĨA","t3":4,"t4":0,"t5":7,"t6":5,"t7":0,"t8":2,"t9":1,"t10":0,"t11":6,"b":1,"s":0,"so":4,"note":""},{"name":"CÔNG TY TNHH TƯ VẤN THIẾT KẾ ĐẦU TƯ \u0026 XÂY DỰNG TRƯỜNG PHÁT","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":18,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH MTV THƯƠNG MẠI DỊCH VỤ TÂN THUẬN PHÁT","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":12,"t5":4,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":5,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH THẾ GIỚI MỘC","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI PHÚ ANH","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":76,"t5":2,"t6":10,"t7":8,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH MTV K H","tier":"B","debt":15000000,"rep":"NGHĨA","t3":4,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH KHANG GIA FURNITURE","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":1,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT DAY","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":4,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI - DỊCH VỤ - SẢN XUẤT GIA LẠC","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":0,"t7":15,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH MỘT THÀNH VIÊN NỘI THẤT THANH LIÊM","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":17,"t5":0,"t6":3,"t7":0,"t8":0,"t9":0,"t10":0,"t11":1,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH CUNG CẤP NỘI THẤT HÒA PHÁT","tier":"B","debt":15000000,"rep":"NGHĨA","t3":2,"t4":1,"t5":1,"t6":17,"t7":0,"t8":0,"t9":1,"t10":1,"t11":0,"b":0,"s":0,"so":4,"note":""},{"name":"DOANH NGHIỆP TƯ NHÂN ĐIỆN MÁY NỘI THẤT PHÚ","tier":"B","debt":15000000,"rep":"NGHĨA / ANH HOAN","t3":0,"t4":12,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":8,"t11":0,"b":0,"s":0,"so":2,"note":""},{"name":"CÔNG TY TNHH XÂY DỰNG \u0026 HOÀN THIỆN NỘI THẤT SƠN MỘC","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":1,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT ERGON","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":20,"t6":0,"t7":0,"t8":2,"t9":6,"t10":3,"t11":374,"b":4,"s":0,"so":6,"note":""},{"name":"CÔNG TY TNHH COVIN HOMES FURNITURE","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT - ĐIỆN MÁY NHƯ Ý","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":8,"t7":3,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH MỘT THÀNH VIÊN DUY PHÚC HÒA PHÁT","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":2,"t11":8,"b":0,"s":0,"so":2,"note":""},{"name":"CÔNG TY TNHH TM DV NỘI THẤT LƯU AN PHÁT","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":5,"t6":0,"t7":0,"t8":5,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH MỘT BẢY CHÍN VIỆT NAM","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":11,"t6":3,"t7":0,"t8":4,"t9":0,"t10":67,"t11":1,"b":0,"s":0,"so":3,"note":""},{"name":"CÔNG TY TNHH ĐẦU TƯ VÀ PHÁT TRIỂN THÔNG ĐẠT","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":4,"t5":0,"t6":0,"t7":0,"t8":4,"t9":0,"t10":1,"t11":0,"b":0,"s":0,"so":2,"note":""},{"name":"CÔNG TY TNHH MTV NỘI THẤT LỘC HÒA PHÁT","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":3,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ NỘI THẤT BÌNH DƯƠNG","tier":"B","debt":15000000,"rep":"NGHĨA","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":18,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI VÀ TRANG TRÍ NỘI THẤT PHƯƠNG THỦY","tier":"B","debt":15000000,"rep":"ANH HOAN","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"HỘ KINH DOANH HƯƠNG ĐỒNG LỢI","tier":"B","debt":15000000,"rep":"ANH HOAN","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH TM VÀ DV NỘI THẤT NGỌC AN","tier":"B","debt":15000000,"rep":"ANH HOAN","t3":0,"t4":0,"t5":4,"t6":2,"t7":3,"t8":4,"t9":2,"t10":0,"t11":4,"b":0,"s":0,"so":3,"note":""},{"name":"CÔNG TY TNHH XÂY DỰNG THƯƠNG MẠI QUANG PHÁT","tier":"B","debt":15000000,"rep":"ANH HOAN","t3":0,"t4":0,"t5":0,"t6":3,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT XINH","tier":"B","debt":15000000,"rep":"ANH HOAN","t3":0,"t4":22,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH KỸ THƯƠNG HOẰNG DIỆP","tier":"B","debt":15000000,"rep":"ANH HOAN","t3":3,"t4":0,"t5":0,"t6":0,"t7":9,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"HỘ KINH DOANH VÕ HỮU ĐỨC","tier":"B","debt":15000000,"rep":"ANH HOAN","t3":8,"t4":0,"t5":0,"t6":0,"t7":0,"t8":2,"t9":6,"t10":0,"t11":4,"b":0,"s":0,"so":5,"note":""},{"name":"HỘ KINH DOANH NGUYỄN THỊ VIỆT PHƯƠNG","tier":"B","debt":15000000,"rep":"ANH HOAN","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"HỘ KINH DOANH CỬA HÀNG NỘI THẤT THANH LÝ BẢO LỘC","tier":"B","debt":15000000,"rep":"ANH HOAN","t3":0,"t4":0,"t5":0,"t6":0,"t7":0,"t8":0,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":0,"note":""},{"name":"CÔNG TY TNHH MINH ĐỨC THẮNG","tier":"C","debt":0,"rep":"NGHĨA","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":3,"t9":0,"t10":29,"t11":4,"b":0,"s":0,"so":4,"note":""},{"name":"CÔNG TY TNHH ĐẠI HẢI","tier":"C","debt":0,"rep":"NGHĨA","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":2,"t10":8,"t11":3,"b":0,"s":0,"so":3,"note":""},{"name":"CÔNG TY CP THƯƠNG MẠI DỊCH VỤ THIẾT KẾ NỘI THẤT PHONG VÂN","tier":"C","debt":0,"rep":"NGHĨA","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":7,"t9":0,"t10":0,"t11":4,"b":0,"s":0,"so":2,"note":""},{"name":"CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI DỊCH VỤ KHOA MINH","tier":"C","debt":0,"rep":"NGHĨA","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":7,"t9":3,"t10":0,"t11":0,"b":0,"s":0,"so":4,"note":""},{"name":"HỘ KINH DOANH KHÔNG GIAN XINH","tier":"C","debt":0,"rep":"KIỆT","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":2,"t9":6,"t10":0,"t11":2,"b":0,"s":2,"so":4,"note":""},{"name":"CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI VÀ DỊCH VỤ NỘI THẤT HOÀNG PHÁT","tier":"C","debt":0,"rep":"KIỆT","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":4,"t9":0,"t10":0,"t11":4,"b":0,"s":0,"so":2,"note":""},{"name":"CÔNG TY TNHH SẢN XUẤT XÂY DỰNG THƯƠNG MẠI DỊCH VỤ KHẢI THIÊN","tier":"C","debt":0,"rep":"KIỆT","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":0,"t10":7,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH SX VÀ TM NỘI THẤT HUY PHÁT","tier":"C","debt":0,"rep":"NGHĨA","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":0,"t10":7,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH ĐIỆN MÁY NỘI THẤT TÂN LỘC ĐỨC","tier":"C","debt":0,"rep":"KIỆT","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":0,"t10":0,"t11":6,"b":0,"s":0,"so":4,"note":""},{"name":"CÔNG TY TNHH KINH DOANH NỘI THẤT THUẬN THUẬN HÒA","tier":"C","debt":0,"rep":"KIỆT","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":0,"t10":6,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT FUFUTECH","tier":"C","debt":0,"rep":"NGHĨA","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":0,"t10":0,"t11":4,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH WINDECOR","tier":"C","debt":0,"rep":"ANH HOAN","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":4,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH XÂY DỰNG VÀ THƯƠNG MẠI SAIKOU","tier":"C","debt":0,"rep":"NGHĨA","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":4,"t10":0,"t11":0,"b":0,"s":0,"so":2,"note":""},{"name":"CÔNG TY CỔ PHẦN NỘI THẤT LÊ VIN","tier":"C","debt":0,"rep":"NGHĨA","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":0,"t10":3,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH LUXIHOME","tier":"C","debt":0,"rep":"NGHĨA","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":0,"t10":3,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"HỘ KINH DOANH CỬA HÀNG TỔNG HỢP 221","tier":"C","debt":0,"rep":"KIỆT","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":3,"t10":0,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ QUẢNG CÁO DŨNG KING","tier":"C","debt":0,"rep":"ANH HOAN","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":0,"t10":2,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH ZYCC VIỆT NAM","tier":"C","debt":0,"rep":"ANH HOAN","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":2,"t10":0,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY CỔ PHẦN NỘI THẤT LAVIEHOME","tier":"C","debt":0,"rep":"NGHĨA","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":1,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY CỔ PHẦN THƯƠNG MẠI VÀ DỊCH VỤ XÂY DỰNG HÒA PHÁT VŨNG TÀU","tier":"C","debt":0,"rep":"ANH HOAN","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":1,"t9":0,"t10":0,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH CÔNG THÀNH QUẬN 10","tier":"C","debt":0,"rep":"KIỆT","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":0,"t10":0,"t11":1,"b":0,"s":0,"so":1,"note":""},{"name":"HỘ KINH DOANH CỬA HÀNG TRANG TRÍ HỘI THẤT TRƯỜNG PHÁT","tier":"C","debt":0,"rep":"NGHĨA","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":1,"t10":0,"t11":0,"b":0,"s":0,"so":1,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI SẢN XUẤT VẬN CHUYỂN HỢP PHÁT","tier":"DỰ ÁN / DN","debt":0,"rep":"KIỆT","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":2,"t9":0,"t10":342,"t11":0,"b":0,"s":0,"so":2,"note":"Đơn dự án T10 (HĐMB 3009244/HĐMB/26RPB-HPT: 342 ghế) + 2 ghế T8"},{"name":"CÔNG TY TNHH FASHION GARMENTS 2","tier":"DỰ ÁN / DN","debt":0,"rep":"ANH HOAN","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":8,"t10":0,"t11":0,"b":0,"s":0,"so":2,"note":"Khách doanh nghiệp (PO / CN 30 ngày)"},{"name":"CÔNG TY TNHH FASHION GARMENTS","tier":"DỰ ÁN / DN","debt":0,"rep":"ANH HOAN","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":0,"t10":6,"t11":0,"b":0,"s":0,"so":1,"note":"Khách doanh nghiệp (PO / CN 30 ngày)"},{"name":"CÔNG TY TNHH FASHION GARMENTS MEKONG","tier":"DỰ ÁN / DN","debt":0,"rep":"ANH HOAN","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":1,"t9":3,"t10":1,"t11":0,"b":0,"s":0,"so":5,"note":"Khách doanh nghiệp (PO / CN 30 ngày)"},{"name":"CÔNG TY TNHH NESTLÉ VIỆT NAM","tier":"DỰ ÁN / DN","debt":0,"rep":"ANH HOAN","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":0,"t10":4,"t11":0,"b":4,"s":0,"so":1,"note":"Khách doanh nghiệp (PO 4564147895 / CN 45 ngày)"},{"name":"CHÂU ANH KIỆT","tier":"NỘI BỘ","debt":0,"rep":"KIỆT","t3":null,"t4":null,"t5":null,"t6":null,"t7":null,"t8":0,"t9":0,"t10":0,"t11":0,"b":1,"s":0,"so":1,"note":"Nhân viên mua hàng nội bộ (không xuất HĐ VAT)"}],"gifts":[{"name":"CÔNG TY TNHH YCHI","tier":"A","rep":"KIỆT","giftType":"Bàn Ovani 1200*600","g8":46,"g9":113,"g10":98,"g11":16,"q8":1,"q9":1,"q10":1,"q11":0,"total":3,"delivered":0,"remaining":3,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI BẠCH KHỞI","tier":"A","rep":"KIỆT","giftType":"Bàn Ovani 1200*600","g8":157,"g9":105,"g10":80,"g11":26,"q8":1,"q9":1,"q10":1,"q11":0,"total":3,"delivered":0,"remaining":3,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT SÀI GÒN ECO","tier":"A","rep":"KIỆT","giftType":"Bàn Ovani 1200*600","g8":0,"g9":31,"g10":0,"g11":0,"q8":0,"q9":1,"q10":0,"q11":0,"total":1,"delivered":0,"remaining":1,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ NỘI THẤT TRUNG PHẠM RPB","tier":"A","rep":"KIỆT","giftType":"Bàn Ovani 1200*600","g8":30,"g9":0,"g10":0,"g11":6,"q8":1,"q9":0,"q10":0,"q11":0,"total":1,"delivered":1,"remaining":0,"note":"Đã lên SO 265255 (T11) tặng bàn đạt T8/2026"},{"name":"CÔNG TY TNHH DỊCH VỤ - THƯƠNG MẠI VIẾT VINH","tier":"A","rep":"NGHĨA","giftType":"Bàn Ovani 1200*600","g8":31,"g9":54,"g10":25,"g11":2,"q8":1,"q9":1,"q10":0,"q11":0,"total":2,"delivered":0,"remaining":2,"note":""},{"name":"CÔNG TY CỔ PHẦN NỘI THẤT HÒA PHÁT SÀI GÒN","tier":"A","rep":"NGHĨA","giftType":"Bàn Ovani 1200*600","g8":65,"g9":19,"g10":64,"g11":1,"q8":1,"q9":0,"q10":1,"q11":0,"total":2,"delivered":0,"remaining":2,"note":"Xếp Hạng A theo sheet NHÓM A + B (đạt mốc ≥30 ghế T8, T10)"},{"name":"HỘ KINH DOANH TRỌNG TÍN","tier":"A","rep":"ANH HOAN","giftType":"Bàn Ovani 1200*600","g8":8,"g9":35,"g10":0,"g11":22,"q8":0,"q9":1,"q10":0,"q11":0,"total":1,"delivered":0,"remaining":1,"note":""},{"name":"HỘ KINH DOANH PHẠM THỊ THU TRÚC","tier":"A","rep":"ANH HOAN","giftType":"Bàn Ovani 1200*600","g8":3,"g9":31,"g10":0,"g11":8,"q8":0,"q9":1,"q10":0,"q11":0,"total":1,"delivered":0,"remaining":1,"note":"Gồm cả đơn tên cũ Phan Ngọc Lâm (Phương Thủy) T9"},{"name":"CÔNG TY TNHH US FURNITURE","tier":"B","rep":"KIỆT","giftType":"Bàn Woddi 1200*600","g8":31,"g9":48,"g10":12,"g11":5,"q8":1,"q9":1,"q10":0,"q11":0,"total":2,"delivered":0,"remaining":2,"note":""},{"name":"CÔNG TY TNHH ĐẠI ĐĂNG CƯỜNG PHÁT","tier":"B","rep":"KIỆT","giftType":"Bàn Woddi 1200*600","g8":53,"g9":0,"g10":0,"g11":16,"q8":1,"q9":0,"q10":0,"q11":1,"total":2,"delivered":0,"remaining":2,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ VĂN PHÒNG TRẦN GIA","tier":"B","rep":"KIỆT","giftType":"Bàn Woddi 1200*600","g8":21,"g9":7,"g10":0,"g11":0,"q8":1,"q9":0,"q10":0,"q11":0,"total":1,"delivered":0,"remaining":1,"note":""},{"name":"CÔNG TY TNHH NADUCO","tier":"B","rep":"KIỆT","giftType":"Bàn Woddi 1200*600","g8":56,"g9":4,"g10":0,"g11":8,"q8":1,"q9":0,"q10":0,"q11":0,"total":1,"delivered":0,"remaining":1,"note":""},{"name":"CÔNG TY TNHH SẢN XUẤT - THƯƠNG MẠI - TRANG TRÍ NỘI THẤT ĐÔNG GIA","tier":"B","rep":"KIỆT","giftType":"Bàn Woddi 1200*600","g8":0,"g9":21,"g10":4,"g11":1,"q8":0,"q9":1,"q10":0,"q11":0,"total":1,"delivered":0,"remaining":1,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ V\u0026A","tier":"B","rep":"KIỆT","giftType":"Bàn Woddi 1200*600","g8":3,"g9":0,"g10":0,"g11":37,"q8":0,"q9":0,"q10":0,"q11":1,"total":1,"delivered":0,"remaining":1,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT TIẾN THẮNG","tier":"B","rep":"KIỆT","giftType":"Bàn Woddi 1200*600","g8":15,"g9":0,"g10":0,"g11":1,"q8":1,"q9":0,"q10":0,"q11":0,"total":1,"delivered":0,"remaining":1,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT HÙNG ĐỨC","tier":"B","rep":"NGHĨA","giftType":"Bàn Woddi 1200*600","g8":0,"g9":0,"g10":0,"g11":21,"q8":0,"q9":0,"q10":0,"q11":1,"total":1,"delivered":0,"remaining":1,"note":""},{"name":"CÔNG TY TNHH SX TM NT NGUYỄN MINH","tier":"B","rep":"NGHĨA","giftType":"Bàn Woddi 1200*600","g8":2,"g9":24,"g10":11,"g11":0,"q8":0,"q9":1,"q10":0,"q11":0,"total":1,"delivered":0,"remaining":1,"note":""},{"name":"CÔNG TY TNHH TƯ VẤN THIẾT KẾ ĐẦU TƯ \u0026 XÂY DỰNG TRƯỜNG PHÁT","tier":"B","rep":"NGHĨA","giftType":"Bàn Woddi 1200*600","g8":0,"g9":0,"g10":0,"g11":18,"q8":0,"q9":0,"q10":0,"q11":1,"total":1,"delivered":0,"remaining":1,"note":""},{"name":"CÔNG TY TNHH NỘI THẤT ERGON","tier":"B","rep":"NGHĨA","giftType":"Bàn Woddi 1200*600","g8":2,"g9":6,"g10":3,"g11":374,"q8":0,"q9":0,"q10":0,"q11":1,"total":1,"delivered":0,"remaining":1,"note":"Đơn SO 265215 (374 ghế T11) YC giao 12/12/2026 - kiểm tra hoàn tất giao hàng/TT"},{"name":"CÔNG TY TNHH MỘT BẢY CHÍN VIỆT NAM","tier":"B","rep":"NGHĨA","giftType":"Bàn Woddi 1200*600","g8":4,"g9":0,"g10":67,"g11":1,"q8":0,"q9":0,"q10":1,"q11":0,"total":1,"delivered":0,"remaining":1,"note":""},{"name":"CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ NỘI THẤT BÌNH DƯƠNG","tier":"B","rep":"NGHĨA","giftType":"Bàn Woddi 1200*600","g8":0,"g9":0,"g10":18,"g11":0,"q8":0,"q9":0,"q10":1,"q11":0,"total":1,"delivered":0,"remaining":1,"note":""}]};
+
+// Helpers
+const fmt = n => (n === null || n === undefined) ? '—' : Number(n).toLocaleString('vi-VN');
+const normVi = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+const tierBadge = t => {
+  if (t === 'A') return '<span class="badge badge-A">Hạng A</span>';
+  if (t === 'B') return '<span class="badge badge-B">Hạng B</span>';
+  if (t === 'C') return '<span class="badge badge-C">Hạng C</span>';
+  if (t === 'DỰ ÁN / DN') return '<span class="badge badge-PROJ">Dự án/DN</span>';
+  return '<span class="badge badge-INT">Nội bộ</span>';
+};
+const tierColor = t => ({ 'A':'#059669', 'B':'#2563eb', 'C':'#d97706', 'DỰ ÁN / DN':'#7c3aed', 'NỘI BỘ':'#64748b' }[t] || '#64748b');
+
+// Enrich dealers with computed totals
+const DEALERS = REPORT_DATA.dealers.map((d, idx) => {
+  const sum8_11 = d.t8 + d.t9 + d.t10 + d.t11;
+  const sum3_7 = (d.t3 ?? 0) + (d.t4 ?? 0) + (d.t5 ?? 0) + (d.t6 ?? 0) + (d.t7 ?? 0);
+  const sum3_11 = (d.t3 !== null) ? (sum3_7 + sum8_11) : sum8_11;
+  return { ...d, id: idx + 1, sum8_11, sum3_11, normName: normVi(d.name) };
+});
+const GIFTS = REPORT_DATA.gifts.map((g, idx) => ({ ...g, id: idx + 1, normName: normVi(g.name) }));
+
+// Tooltip controller
+const tt = document.getElementById('tooltip');
+function showTip(evt, html) {
+  tt.innerHTML = html;
+  tt.style.display = 'block';
+  moveTip(evt);
+}
+function moveTip(evt) {
+  const pad = 14;
+  let x = evt.clientX + pad, y = evt.clientY + pad;
+  if (x + tt.offsetWidth > window.innerWidth - 10) x = evt.clientX - tt.offsetWidth - pad;
+  if (y + tt.offsetHeight > window.innerHeight - 10) y = evt.clientY - tt.offsetHeight - pad;
+  tt.style.left = x + 'px';
+  tt.style.top = y + 'px';
+}
+function hideTip() { tt.style.display = 'none'; }
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ==================== RENDER TAB 1: OVERVIEW ====================
+function renderOverview() {
+  const totG = DEALERS.reduce((s, d) => s + d.sum8_11, 0);
+  const totB = DEALERS.reduce((s, d) => s + d.b, 0);
+  const totS = DEALERS.reduce((s, d) => s + d.s, 0);
+  const totSO = DEALERS.reduce((s, d) => s + d.so, 0);
+  const activeCnt = DEALERS.filter(d => d.sum8_11 > 0 || d.b > 0 || d.s > 0 || d.so > 0).length;
+  const ovani = GIFTS.filter(g => g.tier === 'A').reduce((s, g) => s + g.total, 0);
+  const woddi = GIFTS.filter(g => g.tier === 'B').reduce((s, g) => s + g.total, 0);
+  const deliv = GIFTS.reduce((s, g) => s + g.delivered, 0);
+  const rem = GIFTS.reduce((s, g) => s + g.remaining, 0);
+
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="kpi-card" style="--kpi-color:#1d4ed8">
+      <div class="kpi-label">Tổng ghế bán ra (T8–T11)</div>
+      <div class="kpi-value">${fmt(totG)}</div>
+      <div class="kpi-sub">Đã hiệu chỉnh <strong>+542 ghế</strong> so với file gốc</div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#059669">
+      <div class="kpi-label">Đơn hàng &amp; SP khác</div>
+      <div class="kpi-value">${fmt(totSO)} SO</div>
+      <div class="kpi-sub">Gồm <strong>${fmt(totB)} bàn/tủ</strong> &amp; <strong>${fmt(totS)} sofa</strong></div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#7c3aed">
+      <div class="kpi-label">Đối tượng có đơn T8–T11</div>
+      <div class="kpi-value">${activeCnt} / ${DEALERS.length}</div>
+      <div class="kpi-sub"><strong>25/28</strong> A · <strong>42/69</strong> B · <strong>22</strong> C · <strong>6</strong> DA/NB</div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#d97706">
+      <div class="kpi-label">Tổng bàn tặng đạt mốc</div>
+      <div class="kpi-value">${fmt(ovani + woddi)} bàn</div>
+      <div class="kpi-sub"><strong>${ovani} Ovani</strong> (A) · <strong>${woddi} Woddi</strong> (B)</div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#dc2626">
+      <div class="kpi-label">Bàn tặng còn phải giao</div>
+      <div class="kpi-value">${fmt(rem)} bàn</div>
+      <div class="kpi-sub">Đã giao <strong>${deliv} bàn</strong> (Trung Phạm RPB)</div>
+    </div>
+  `;
+
+  // Tier summary table & Donut
+  const tierOrder = ['A', 'B', 'C', 'DỰ ÁN / DN', 'NỘI BỘ'];
+  const tierStats = tierOrder.map(t => {
+    const arr = DEALERS.filter(d => d.tier === t);
+    const act = arr.filter(d => d.sum8_11 > 0 || d.b > 0 || d.s > 0 || d.so > 0).length;
+    const g = arr.reduce((s, d) => s + d.sum8_11, 0);
+    const b = arr.reduce((s, d) => s + d.b, 0);
+    const so = arr.reduce((s, d) => s + d.so, 0);
+    return { tier: t, count: arr.length, active: act, g, b, so, pct: totG ? (g / totG * 100) : 0 };
+  });
+
+  document.getElementById('tierSummaryBody').innerHTML = tierStats.map(s => `
+    <tr>
+      <td>${tierBadge(s.tier)}</td>
+      <td class="num">${s.count} <span style="color:var(--muted)">(${s.active})</span></td>
+      <td class="num"><strong>${fmt(s.g)}</strong></td>
+      <td class="num">${s.pct.toFixed(1)}%</td>
+      <td class="num">${fmt(s.b)}</td>
+      <td class="num">${fmt(s.so)}</td>
+    </tr>
+  `).join('');
+  document.getElementById('tierSummaryFoot').innerHTML = `
+    <tr>
+      <td>TỔNG CỘNG</td>
+      <td class="num">${DEALERS.length} (${activeCnt})</td>
+      <td class="num">${fmt(totG)}</td>
+      <td class="num">100%</td>
+      <td class="num">${fmt(totB)}</td>
+      <td class="num">${fmt(totSO)}</td>
+    </tr>
+  `;
+
+  // Donut SVG
+  const R = 64, CX = 85, CY = 85, C = 2 * Math.PI * R;
+  let offset = 0;
+  const arcs = tierStats.filter(s => s.g > 0).map(s => {
+    const len = (s.g / totG) * C;
+    const el = `<circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="${tierColor(s.tier)}" stroke-width="22"
+      stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}"
+      transform="rotate(-90 ${CX} ${CY})" style="cursor:pointer"
+      onmousemove="showTip(event, '<h4>Phân hạng: ${s.tier}</h4><div class=tooltip-row><span>Sản lượng ghế:</span><strong>${fmt(s.g)}</strong></div><div class=tooltip-row><span>Tỷ trọng:</span><strong>${s.pct.toFixed(1)}%</strong></div>')"
+      onmouseleave="hideTip()" />`;
+    offset += len;
+    return el;
+  }).join('');
+
+  const donutLegend = tierStats.filter(s => s.g > 0).map(s => `
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 0; border-bottom:1px dashed #f1f5f9; font-size:12.5px;">
+      <span class="legend-item"><span class="dot" style="background:${tierColor(s.tier)}"></span> <strong>${s.tier}</strong></span>
+      <span><strong>${fmt(s.g)}</strong> <span style="color:var(--muted)">(${s.pct.toFixed(1)}%)</span></span>
+    </div>
+  `).join('');
+
+  document.getElementById('donutWrap').innerHTML = `
+    <svg viewBox="0 0 170 170" width="170" height="170">
+      <circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="#f1f5f9" stroke-width="22"/>
+      ${arcs}
+      <text x="${CX}" y="${CY - 4}" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">${fmt(totG)}</text>
+      <text x="${CX}" y="${CY + 14}" text-anchor="middle" font-size="11" fill="#64748b">ghế T8–T11</text>
+    </svg>
+    <div>${donutLegend}</div>
+  `;
+
+  // Reconciliation table
+  const rOrig = REPORT_DATA.reconciliation.reduce((s, r) => s + r.orig, 0);
+  const rAct = REPORT_DATA.reconciliation.reduce((s, r) => s + r.actual, 0);
+  const rDiff = REPORT_DATA.reconciliation.reduce((s, r) => s + r.diff, 0);
+  document.getElementById('reconBody').innerHTML = REPORT_DATA.reconciliation.map(r => `
+    <tr>
+      <td><strong>${r.month}</strong></td>
+      <td class="num">${fmt(r.orig)}</td>
+      <td class="num"><strong>${fmt(r.actual)}</strong></td>
+      <td class="num" style="color:#059669; font-weight:700;">+${fmt(r.diff)}</td>
+      <td class="note-text">${r.reason}</td>
+    </tr>
+  `).join('');
+  document.getElementById('reconFoot').innerHTML = `
+    <tr>
+      <td>TỔNG CỘNG</td>
+      <td class="num">${fmt(rOrig)}</td>
+      <td class="num">${fmt(rAct)}</td>
+      <td class="num" style="color:#059669">+${fmt(rDiff)}</td>
+      <td>Đã đối khớp 100% theo từng dòng chi tiết đơn hàng</td>
+    </tr>
+  `;
+
+  renderMonthlyChart('t8_11');
+  renderTopDealers('dealersOnly');
+}
+
+function renderMonthlyChart(mode) {
+  const wrap = document.getElementById('monthlyChartWrap');
+  const leg = document.getElementById('monthlyLegend');
+  const sub = document.getElementById('barSubtitle');
+
+  let months, series;
+  if (mode === 't8_11') {
+    sub.textContent = 'Phân tách theo phân hạng đại lý & nhóm dự án (T08 – T11/2026)';
+    months = [
+      { key: 't8', label: 'Tháng 08' },
+      { key: 't9', label: 'Tháng 09' },
+      { key: 't10', label: 'Tháng 10' },
+      { key: 't11', label: 'Tháng 11' }
+    ];
+    series = [
+      { tier: 'A', label: 'Nhóm A', color: '#059669' },
+      { tier: 'B', label: 'Nhóm B', color: '#2563eb' },
+      { tier: 'C', label: 'Nhóm C', color: '#d97706' },
+      { tier: 'DỰ ÁN / DN', label: 'Dự án / DN', color: '#7c3aed' }
+    ];
+  } else {
+    sub.textContent = 'Xu hướng 9 tháng (T03 – T11/2026) riêng Nhóm A & Nhóm B theo sheet TẶNG';
+    months = ['t3','t4','t5','t6','t7','t8','t9','t10','t11'].map((k, i) => ({ key: k, label: 'T' + String(i + 3).padStart(2, '0') }));
+    series = [
+      { tier: 'A', label: 'Nhóm A', color: '#059669' },
+      { tier: 'B', label: 'Nhóm B', color: '#2563eb' }
+    ];
+  }
+
+  const data = months.map(m => {
+    const parts = series.map(s => ({
+      ...s,
+      val: DEALERS.filter(d => d.tier === s.tier).reduce((sum, d) => sum + (d[m.key] || 0), 0)
+    }));
+    return { label: m.label, parts, total: parts.reduce((sum, p) => sum + p.val, 0) };
+  });
+
+  const maxVal = Math.max(...data.map(d => d.total), 100);
+  const ceilMax = Math.ceil(maxVal / 200) * 200;
+  const W = 680, H = 270, padL = 46, padR = 16, padT = 24, padB = 34;
+  const chartW = W - padL - padR, chartH = H - padT - padB;
+  const step = chartW / data.length;
+  const barW = Math.min(62, step * 0.56);
+
+  // Gridlines
+  let grid = '';
+  for (let i = 0; i <= 4; i++) {
+    const val = Math.round(ceilMax * i / 4);
+    const y = padT + chartH - (chartH * i / 4);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="${i === 0 ? '0' : '3 3'}"/>
+             <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${fmt(val)}</text>`;
+  }
+
+  let bars = '';
+  data.forEach((d, idx) => {
+    const cx = padL + step * idx + step / 2;
+    const x = cx - barW / 2;
+    let curY = padT + chartH;
+    const tipRows = d.parts.map(p => `<div class=tooltip-row><span><span class=dot style=background:${p.color}></span> ${p.label}:</span><strong>${fmt(p.val)}</strong></div>`).join('')
+      + `<div class=tooltip-row-tot><span>Tổng cộng:</span><strong>${fmt(d.total)} ghế</strong></div>`;
+    const tipHtml = `<h4>${d.label}/2026</h4>${tipRows}`.replace(/'/g, "\\'");
+
+    d.parts.forEach((p, pIdx) => {
+      if (p.val <= 0) return;
+      const h = (p.val / ceilMax) * chartH;
+      curY -= h;
+      const rx = (pIdx === d.parts.length - 1 || d.parts.slice(pIdx + 1).every(x => x.val === 0)) ? 4 : 0;
+      bars += `<rect x="${x}" y="${curY}" width="${barW}" height="${h}" rx="${rx}" fill="${p.color}" style="cursor:pointer"
+        onmousemove="showTip(event, '${tipHtml}')" onmouseleave="hideTip()" />`;
+    });
+    bars += `<text x="${cx}" y="${curY - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">${fmt(d.total)}</text>`;
+    bars += `<text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">${d.label}</text>`;
+  });
+
+  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">${grid}${bars}</svg>`;
+  leg.innerHTML = series.map(s => `<span class="legend-item"><span class="dot" style="background:${s.color}"></span> ${s.label}</span>`).join('');
+}
+
+function renderTopDealers(mode) {
+  const pool = mode === 'dealersOnly'
+    ? DEALERS.filter(d => ['A','B','C'].includes(d.tier))
+    : DEALERS;
+  const top = [...pool].sort((a, b) => b.sum8_11 - a.sum8_11).slice(0, 10);
+  const maxG = Math.max(...top.map(d => d.sum8_11), 1);
+
+  document.getElementById('topDealersWrap').innerHTML = top.map((d, i) => `
+    <div class="hbar-row">
+      <div class="hbar-rank">#${i + 1}</div>
+      <div>
+        <div class="hbar-name">
+          <span>${d.name}</span>
+          ${tierBadge(d.tier)}
+          <span style="font-size:11px; color:var(--muted); font-weight:500;">${d.rep}</span>
+        </div>
+        <div class="hbar-track">
+          <div class="hbar-fill" style="width:${(d.sum8_11 / maxG * 100).toFixed(1)}%; background:${tierColor(d.tier)}"></div>
+        </div>
+      </div>
+      <div class="hbar-val">${fmt(d.sum8_11)} <span style="font-size:11px;color:var(--muted);font-weight:500;">ghế</span></div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('chartModeSeg').addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  document.querySelectorAll('#chartModeSeg button').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  renderMonthlyChart(e.target.dataset.mode);
+});
+document.getElementById('topModeSeg').addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  document.querySelectorAll('#topModeSeg button').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  renderTopDealers(e.target.dataset.top);
+});
+
+// ==================== RENDER TAB 2: ALL DEALERS ====================
+const dealerState = { tier: 'ALL', rep: 'ALL', search: '', activeOnly: false, showHist: false, sortCol: 'id', sortDir: 'asc' };
+
+function getFilteredDealers() {
+  const q = normVi(dealerState.search.trim());
+  let list = DEALERS.filter(d => {
+    if (dealerState.tier !== 'ALL' && d.tier !== dealerState.tier) return false;
+    if (dealerState.rep !== 'ALL' && !d.rep.includes(dealerState.rep)) return false;
+    if (dealerState.activeOnly && d.sum8_11 === 0 && d.b === 0 && d.s === 0) return false;
+    if (q && !d.normName.includes(q)) return false;
+    return true;
+  });
+  const dir = dealerState.sortDir === 'asc' ? 1 : -1;
+  list.sort((a, b) => {
+    const va = a[dealerState.sortCol] ?? -1, vb = b[dealerState.sortCol] ?? -1;
+    if (typeof va === 'string') return va.localeCompare(vb, 'vi') * dir;
+    return (va - vb) * dir;
+  });
+  return list;
+}
+
+function renderDealersTable() {
+  const histCols = dealerState.showHist ? [
+    { key:'t3', label:'T03' }, { key:'t4', label:'T04' }, { key:'t5', label:'T05' }, { key:'t6', label:'T06' }, { key:'t7', label:'T07' }
+  ] : [];
+  const mainCols = [
+    { key:'t8', label:'T08' }, { key:'t9', label:'T09' }, { key:'t10', label:'T10' }, { key:'t11', label:'T11' },
+    { key:'sum8_11', label:'Tổng T8–11' }
+  ];
+  if (dealerState.showHist) mainCols.push({ key:'sum3_11', label:'Tổng T3–11' });
+  const extraCols = [
+    { key:'b', label:'Bàn/Tủ' }, { key:'s', label:'Sofa' }, { key:'so', label:'Số SO' }
+  ];
+  const allNumCols = [...histCols, ...mainCols, ...extraCols];
+
+  const sortArrow = k => dealerState.sortCol === k ? (dealerState.sortDir === 'asc' ? ' ▲' : ' ▼') : '';
+  document.getElementById('dealersHead').innerHTML = `<tr>
+    <th class="center">STT</th>
+    <th class="sortable ${dealerState.sortCol==='name'?'sort-active':''}" data-sort="name">Đại lý${sortArrow('name')}</th>
+    <th class="center">Hạng</th>
+    <th>NV PT</th>
+    ${allNumCols.map(c => `<th class="num sortable ${dealerState.sortCol===c.key?'sort-active':''}" data-sort="${c.key}">${c.label}${sortArrow(c.key)}</th>`).join('')}
+  </tr>`;
+
+  const list = getFilteredDealers();
+  const isQual = (d, val) => (d.tier === 'A' && val >= 30) || (d.tier === 'B' && val >= 15);
+
+  document.getElementById('dealersBody').innerHTML = list.map((d, i) => `
+    <tr class="${d.sum8_11 === 0 && d.b === 0 && d.s === 0 ? 'zero-row' : ''}">
+      <td class="center">${i + 1}</td>
+      <td><strong>${d.name}</strong>${d.note ? `<div class="note-text">${d.note}</div>` : ''}</td>
+      <td class="center">${tierBadge(d.tier)}</td>
+      <td style="white-space:nowrap;">${d.rep}</td>
+      ${histCols.map(c => `<td class="num">${fmt(d[c.key])}</td>`).join('')}
+      ${['t8','t9','t10','t11'].map(k => `<td class="num ${isQual(d, d[k]) ? 'qual-cell' : ''}" title="${isQual(d, d[k]) ? 'Đạt mốc tặng bàn' : ''}">${fmt(d[k])}</td>`).join('')}
+      <td class="num"><strong>${fmt(d.sum8_11)}</strong></td>
+      ${dealerState.showHist ? `<td class="num"><strong>${fmt(d.sum3_11)}</strong></td>` : ''}
+      <td class="num">${fmt(d.b)}</td>
+      <td class="num">${fmt(d.s)}</td>
+      <td class="num">${fmt(d.so)}</td>
+    </tr>
+  `).join('') || `<tr><td colspan="${4 + allNumCols.length}" class="center" style="padding:24px;color:var(--muted);">Không tìm thấy đại lý phù hợp bộ lọc.</td></tr>`;
+
+  const sums = {};
+  allNumCols.forEach(c => { sums[c.key] = list.reduce((s, d) => s + (d[c.key] || 0), 0); });
+  document.getElementById('dealersFoot').innerHTML = `<tr>
+    <td></td>
+    <td colspan="3">TỔNG THEO BỘ LỌC (${list.length} đối tượng)</td>
+    ${allNumCols.map(c => `<td class="num">${fmt(sums[c.key])}</td>`).join('')}
+  </tr>`;
+
+  document.querySelectorAll('#dealersHead th.sortable').forEach(th => {
+    th.addEventListener('click', () => {
+      const col = th.dataset.sort;
+      if (dealerState.sortCol === col) dealerState.sortDir = dealerState.sortDir === 'asc' ? 'desc' : 'asc';
+      else { dealerState.sortCol = col; dealerState.sortDir = col === 'name' ? 'asc' : 'desc'; }
+      renderDealersTable();
+    });
+  });
+}
+
+document.getElementById('tierPills').addEventListener('click', e => {
+  if (!e.target.classList.contains('pill')) return;
+  document.querySelectorAll('#tierPills .pill').forEach(p => p.classList.remove('active'));
+  e.target.classList.add('active');
+  dealerState.tier = e.target.dataset.tier;
+  renderDealersTable();
+});
+document.getElementById('repFilter').addEventListener('change', e => { dealerState.rep = e.target.value; renderDealersTable(); });
+document.getElementById('dealerSearch').addEventListener('input', e => { dealerState.search = e.target.value; renderDealersTable(); });
+document.getElementById('chkActiveOnly').addEventListener('change', e => { dealerState.activeOnly = e.target.checked; renderDealersTable(); });
+document.getElementById('chkShowHistory').addEventListener('change', e => { dealerState.showHist = e.target.checked; renderDealersTable(); });
+
+// CSV export helper
+function downloadCsv(filename, headers, rows) {
+  const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows.map(r => r.map(esc).join(','))].join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+document.getElementById('btnExportCsv').addEventListener('click', () => {
+  const list = getFilteredDealers();
+  downloadCsv('Tong_Hop_Dai_Ly_T08-T11_2026.csv',
+    ['STT','Đại lý','Hạng','NV Phụ trách','T03','T04','T05','T06','T07','T08','T09','T10','T11','Tổng T8-T11','Bàn/Tủ','Sofa','Số SO'],
+    list.map((d, i) => [i+1, d.name, d.tier, d.rep, d.t3??'', d.t4??'', d.t5??'', d.t6??'', d.t7??'', d.t8, d.t9, d.t10, d.t11, d.sum8_11, d.b, d.s, d.so])
+  );
+});
+
+// ==================== RENDER TAB 3: GIFTS ====================
+const giftState = { tier: 'ALL', rep: 'ALL', status: 'ALL', search: '' };
+
+function renderGiftsStatic() {
+  const rows = ['A', 'B'].map(t => {
+    const arr = GIFTS.filter(g => g.tier === t);
+    return {
+      tier: t,
+      type: t === 'A' ? 'Bàn Ovani 1200×600' : 'Bàn Woddi 1200×600',
+      cnt: arr.length,
+      q8: arr.reduce((s, g) => s + g.q8, 0),
+      q9: arr.reduce((s, g) => s + g.q9, 0),
+      q10: arr.reduce((s, g) => s + g.q10, 0),
+      q11: arr.reduce((s, g) => s + g.q11, 0),
+      tot: arr.reduce((s, g) => s + g.total, 0),
+      del: arr.reduce((s, g) => s + g.delivered, 0),
+      rem: arr.reduce((s, g) => s + g.remaining, 0)
+    };
+  });
+  document.getElementById('giftSumBody').innerHTML = rows.map(r => `
+    <tr>
+      <td>${tierBadge(r.tier)}</td>
+      <td><strong>${r.type}</strong></td>
+      <td class="num">${r.cnt}</td>
+      <td class="num">${r.q8}</td>
+      <td class="num">${r.q9}</td>
+      <td class="num">${r.q10}</td>
+      <td class="num">${r.q11}</td>
+      <td class="num"><strong>${r.tot}</strong></td>
+      <td class="num">${r.del}</td>
+      <td class="num" style="color:#c2410c;font-weight:800;">${r.rem}</td>
+    </tr>
+  `).join('');
+  document.getElementById('giftSumFoot').innerHTML = `
+    <tr>
+      <td colspan="2">TỔNG CỘNG</td>
+      <td class="num">${rows[0].cnt + rows[1].cnt}</td>
+      <td class="num">${rows[0].q8 + rows[1].q8}</td>
+      <td class="num">${rows[0].q9 + rows[1].q9}</td>
+      <td class="num">${rows[0].q10 + rows[1].q10}</td>
+      <td class="num">${rows[0].q11 + rows[1].q11}</td>
+      <td class="num">${rows[0].tot + rows[1].tot}</td>
+      <td class="num">${rows[0].del + rows[1].del}</td>
+      <td class="num" style="color:#c2410c">${rows[0].rem + rows[1].rem}</td>
+    </tr>
+  `;
+
+  // Grouped Bar Chart for Gifts
+  const months = [
+    { label: 'Tháng 08', a: rows[0].q8, b: rows[1].q8 },
+    { label: 'Tháng 09', a: rows[0].q9, b: rows[1].q9 },
+    { label: 'Tháng 10', a: rows[0].q10, b: rows[1].q10 },
+    { label: 'Tháng 11', a: rows[0].q11, b: rows[1].q11 }
+  ];
+  const W = 520, H = 230, padL = 34, padR = 14, padT = 22, padB = 30;
+  const cW = W - padL - padR, cH = H - padT - padB, maxV = 8;
+  let svg = '';
+  for (let i = 0; i <= 4; i++) {
+    const v = i * 2, y = padT + cH - (cH * v / maxV);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="${i===0?'0':'3 3'}"/>
+            <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${v}</text>`;
+  }
+  const step = cW / 4, bw = 28;
+  months.forEach((m, i) => {
+    const cx = padL + step * i + step / 2;
+    const hA = (m.a / maxV) * cH, hB = (m.b / maxV) * cH;
+    svg += `<rect x="${cx - bw - 3}" y="${padT + cH - hA}" width="${bw}" height="${hA}" rx="4" fill="#059669"/>
+            <text x="${cx - bw/2 - 3}" y="${padT + cH - hA - 5}" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">${m.a}</text>
+            <rect x="${cx + 3}" y="${padT + cH - hB}" width="${bw}" height="${hB}" rx="4" fill="#2563eb"/>
+            <text x="${cx + bw/2 + 3}" y="${padT + cH - hB - 5}" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">${m.b}</text>
+            <text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">${m.label}</text>`;
+  });
+  document.getElementById('giftChartWrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${svg}</svg>`;
+}
+
+function getFilteredGifts() {
+  const q = normVi(giftState.search.trim());
+  return GIFTS.filter(g => {
+    if (giftState.tier !== 'ALL' && g.tier !== giftState.tier) return false;
+    if (giftState.rep !== 'ALL' && !g.rep.includes(giftState.rep)) return false;
+    if (giftState.status === 'PENDING' && g.remaining <= 0) return false;
+    if (giftState.status === 'DONE' && g.remaining > 0) return false;
+    if (q && !g.normName.includes(q)) return false;
+    return true;
+  });
+}
+
+function renderGiftsTable() {
+  const list = getFilteredGifts();
+  const cellM = (gQty, qQty) => qQty > 0
+    ? `<td class="num qual-cell">${fmt(gQty)} → <strong>1</strong></td>`
+    : `<td class="num" style="color:#94a3b8">${fmt(gQty)}</td>`;
+
+  document.getElementById('giftsBody').innerHTML = list.map((g, i) => `
+    <tr>
+      <td class="center">${i + 1}</td>
+      <td><strong>${g.name}</strong></td>
+      <td class="center">${tierBadge(g.tier)}</td>
+      <td style="white-space:nowrap;">${g.rep}</td>
+      <td style="white-space:nowrap;">${g.giftType.replace('*', '×')}</td>
+      ${cellM(g.g8, g.q8)}
+      ${cellM(g.g9, g.q9)}
+      ${cellM(g.g10, g.q10)}
+      ${cellM(g.g11, g.q11)}
+      <td class="num"><strong>${g.total}</strong></td>
+      <td class="center">${g.remaining === 0
+        ? '<span class="badge badge-ok">✓ Đã giao</span>'
+        : `<span class="badge badge-pending">Còn ${g.remaining} bàn</span>`}</td>
+      <td class="note-text">${g.note || '—'}</td>
+    </tr>
+  `).join('') || `<tr><td colspan="12" class="center" style="padding:20px;color:var(--muted);">Không có đại lý phù hợp.</td></tr>`;
+
+  const sum = k => list.reduce((s, g) => s + g[k], 0);
+  document.getElementById('giftsFoot').innerHTML = `<tr>
+    <td></td>
+    <td colspan="4">TỔNG (${list.length} đại lý)</td>
+    <td class="num">${sum('q8')} bàn</td>
+    <td class="num">${sum('q9')} bàn</td>
+    <td class="num">${sum('q10')} bàn</td>
+    <td class="num">${sum('q11')} bàn</td>
+    <td class="num">${sum('total')}</td>
+    <td class="center">Còn ${sum('remaining')}</td>
+    <td>Đã giao: ${sum('delivered')} bàn</td>
+  </tr>`;
+}
+
+document.getElementById('giftTierPills').addEventListener('click', e => {
+  if (!e.target.classList.contains('pill')) return;
+  document.querySelectorAll('#giftTierPills .pill').forEach(p => p.classList.remove('active'));
+  e.target.classList.add('active');
+  giftState.tier = e.target.dataset.gtier;
+  renderGiftsTable();
+});
+document.getElementById('giftRepFilter').addEventListener('change', e => { giftState.rep = e.target.value; renderGiftsTable(); });
+document.getElementById('giftStatusFilter').addEventListener('change', e => { giftState.status = e.target.value; renderGiftsTable(); });
+document.getElementById('giftSearch').addEventListener('input', e => { giftState.search = e.target.value; renderGiftsTable(); });
+document.getElementById('btnExportGiftsCsv').addEventListener('click', () => {
+  const list = getFilteredGifts();
+  downloadCsv('Danh_Sach_Ban_Tang_T08-T11_2026.csv',
+    ['STT','Đại lý','Hạng','NV Phụ trách','Loại bàn tặng','Ghế T8','Ghế T9','Ghế T10','Ghế T11','Tặng T8','Tặng T9','Tặng T10','Tặng T11','Tổng bàn tặng','Đã giao','Còn lại','Ghi chú'],
+    list.map((g, i) => [i+1, g.name, g.tier, g.rep, g.giftType, g.g8, g.g9, g.g10, g.g11, g.q8, g.q9, g.q10, g.q11, g.total, g.delivered, g.remaining, g.note])
+  );
+});
+
+// ==================== RENDER TAB 4: REPS ====================
+function renderReps() {
+  const reps = [
+    { key: 'KIỆT', label: 'Châu Anh Kiệt', color: '#2563eb' },
+    { key: 'NGHĨA', label: 'Phạm Trọng Nghĩa', color: '#059669' },
+    { key: 'ANH HOAN', label: 'Nguyễn Tuấn Hoan (Tỉnh)', color: '#d97706' }
+  ];
+  const totAll = DEALERS.reduce((s, d) => s + d.sum8_11, 0);
+
+  // Map shared "NGHĨA / ANH HOAN" separately in matrix, exact match for cards
+  const repStats = reps.map(rp => {
+    const arr = DEALERS.filter(d => d.rep === rp.key);
+    const g8 = arr.reduce((s, d) => s + d.t8, 0);
+    const g9 = arr.reduce((s, d) => s + d.t9, 0);
+    const g10 = arr.reduce((s, d) => s + d.t10, 0);
+    const g11 = arr.reduce((s, d) => s + d.t11, 0);
+    const gTot = g8 + g9 + g10 + g11;
+    const so = arr.reduce((s, d) => s + d.so, 0);
+    const act = arr.filter(d => d.sum8_11 > 0 || d.b > 0 || d.s > 0).length;
+    const giftCnt = GIFTS.filter(g => g.rep === rp.key).reduce((s, g) => s + g.total, 0);
+    const byTier = t => arr.filter(d => d.tier === t).reduce((s, d) => s + d.sum8_11, 0);
+    return { ...rp, cnt: arr.length, act, g8, g9, g10, g11, gTot, so, giftCnt, a: byTier('A'), b: byTier('B'), c: byTier('C'), proj: byTier('DỰ ÁN / DN') };
+  });
+  const shared = DEALERS.filter(d => d.rep === 'NGHĨA / ANH HOAN');
+  const sharedG = shared.reduce((s, d) => s + d.sum8_11, 0);
+
+  document.getElementById('repCardsGrid').innerHTML = repStats.map(r => `
+    <div class="rep-card" style="border-top: 4px solid ${r.color}">
+      <div class="rep-head">
+        <div>
+          <div class="rep-name">${r.label}</div>
+          <div style="font-size:12px;color:var(--muted);">Mã phụ trách: <strong>${r.key}</strong> • Tỷ trọng ${(r.gTot / totAll * 100).toFixed(1)}%</div>
+        </div>
+        <span class="badge" style="background:${r.color}18;color:${r.color};border:1px solid ${r.color}44;">🎁 ${r.giftCnt} bàn tặng</span>
+      </div>
+      <div class="rep-metrics">
+        <div class="rep-m"><span>Tổng ghế T8–11</span><strong>${fmt(r.gTot)}</strong></div>
+        <div class="rep-m"><span>Số đơn (SO)</span><strong>${fmt(r.so)}</strong></div>
+        <div class="rep-m"><span>ĐL có đơn</span><strong>${r.act} / ${r.cnt}</strong></div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;">
+        <span>T08: <strong>${fmt(r.g8)}</strong></span>
+        <span>T09: <strong>${fmt(r.g9)}</strong></span>
+        <span>T10: <strong>${fmt(r.g10)}</strong></span>
+        <span>T11: <strong>${fmt(r.g11)}</strong></span>
+      </div>
+    </div>
+  `).join('');
+
+  // Grouped chart by rep across T8-T11
+  const W = 540, H = 250, padL = 42, padR = 14, padT = 22, padB = 30;
+  const cW = W - padL - padR, cH = H - padT - padB;
+  const maxV = Math.ceil(Math.max(...repStats.flatMap(r => [r.g8, r.g9, r.g10, r.g11])) / 100) * 100;
+  let svg = '';
+  for (let i = 0; i <= 4; i++) {
+    const v = Math.round(maxV * i / 4), y = padT + cH - (cH * i / 4);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="${i===0?'0':'3 3'}"/>
+            <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${fmt(v)}</text>`;
+  }
+  const mKeys = ['g8','g9','g10','g11'], mLbls = ['Tháng 08','Tháng 09','Tháng 10','Tháng 11'];
+  const step = cW / 4, bw = 24;
+  mKeys.forEach((mk, mi) => {
+    const cx = padL + step * mi + step / 2;
+    repStats.forEach((r, ri) => {
+      const val = r[mk], h = (val / maxV) * cH;
+      const x = cx + (ri - 1) * (bw + 4) - bw / 2;
+      svg += `<rect x="${x}" y="${padT + cH - h}" width="${bw}" height="${h}" rx="3" fill="${r.color}" style="cursor:pointer"
+        onmousemove="showTip(event, '<h4>${r.label} (${mLbls[mi]})</h4><div class=tooltip-row><span>Ghế bán ra:</span><strong>${fmt(val)}</strong></div>')"
+        onmouseleave="hideTip()" />`;
+      if (val > 0) svg += `<text x="${x + bw/2}" y="${padT + cH - h - 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${r.color}">${val}</text>`;
+    });
+    svg += `<text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">${mLbls[mi]}</text>`;
+  });
+  document.getElementById('repChartWrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${svg}</svg>`;
+
+  // Matrix Table
+  const mRows = [...repStats, { label: 'NGHĨA / ANH HOAN (Nội Thất Phú)', a: 0, b: sharedG, c: 0, proj: 0, gTot: sharedG, giftCnt: 0 }];
+  document.getElementById('repMatrixBody').innerHTML = mRows.map(r => `
+    <tr>
+      <td><strong>${r.label}</strong></td>
+      <td class="num">${fmt(r.a)}</td>
+      <td class="num">${fmt(r.b)}</td>
+      <td class="num">${fmt(r.c)}</td>
+      <td class="num">${fmt(r.proj)}</td>
+      <td class="num"><strong>${fmt(r.gTot)}</strong></td>
+      <td class="num">${fmt(r.giftCnt)}</td>
+    </tr>
+  `).join('');
+  document.getElementById('repMatrixFoot').innerHTML = `
+    <tr>
+      <td>TỔNG CỘNG</td>
+      <td class="num">${fmt(mRows.reduce((s,r)=>s+r.a,0))}</td>
+      <td class="num">${fmt(mRows.reduce((s,r)=>s+r.b,0))}</td>
+      <td class="num">${fmt(mRows.reduce((s,r)=>s+r.c,0))}</td>
+      <td class="num">${fmt(mRows.reduce((s,r)=>s+r.proj,0))}</td>
+      <td class="num">${fmt(mRows.reduce((s,r)=>s+r.gTot,0))}</td>
+      <td class="num">${fmt(mRows.reduce((s,r)=>s+r.giftCnt,0))}</td>
+    </tr>
+  `;
+}
+
+// Init
+document.getElementById('metaDate').textContent = 'Cập nhật: ' + REPORT_DATA.generatedAt;
+renderOverview();
+renderDealersTable();
+renderGiftsStatic();
+renderGiftsTable();
+renderReps();
+</script>
+</body>
+</html>
